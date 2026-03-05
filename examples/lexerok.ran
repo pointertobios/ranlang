@@ -1,0 +1,35 @@
+/* block comment with nesting
+   /* inner block */
+   still in outer
+*/
+
+{
+    "escapes: \n \t \r \0 \' \" \\ \o123 \x7f \u{41} \u{1F600}"
+    r#"raw string keeps \n and " quotes "#
+    r##"raw string with hashes: "# is not terminator"##
+    r##"raw string with hashes: \"# not terminator"##
+
+    b"bytes: \x00\x7f"
+    br#"raw bytes: \x00\n are literal"#
+
+    // --- char literals ---
+    'a' '\n' '\x7f' '\u{41}' '\\' '\'' '\"'
+
+    // --- numbers ---
+    0 42 +7 -9
+    0b1010 0o755 0xDEADbeef
+
+    1.0 0.001 123.456
+    1e3 1e+3 1e-3
+    12.34e5 12.34e-5
+
+    // ambiguity checks: should NOT become floats
+    1..2
+    1.foo
+
+    // --- identifiers ---
+    abc _abc abc123
+    变量 名称_with_下划线
+    r#type r#match
+    decorator 变量
+}

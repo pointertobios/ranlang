@@ -1,0 +1,12 @@
+// ASCII-only lexer warning samples
+// (no BOM/NBSP/TAB/CR characters to avoid editor JSON escape issues)
+{
+    // decimal integer leading zeros
+    001 00042 -0007  
+
+    // large exponent warnings
+    1e309 12.34e400 1e+9999
+
+    // trailing whitespace at end of line (spaces after identifier)
+    trailing_space_line    
+}  
